@@ -111,8 +111,8 @@ const isZh = props.locale === 'zh';
       <text x="158" y="16" text-anchor="middle" class="tp-arch-head">{{ isZh ? '1. 采集层' : '1. CAPTURE LAYER' }}</text>
       <g transform="translate(10, 24)">
         <rect width="296" height="62" rx="12" class="tp-arch-box" />
-        <text x="14" y="25" class="tp-arch-title">extension + extension-store · touched-android</text>
-        <text x="14" y="46" class="tp-arch-sub">{{ isZh ? '声明式 site-rules/v1 与 Android ACTION_SEND 直收' : 'Declarative site-rules/v1 & Android ACTION_SEND' }}</text>
+        <text x="14" y="25" class="tp-arch-mob-title">extension / store · touched-android</text>
+        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '声明式 site-rules/v1 与 Android ACTION_SEND' : 'Declarative site-rules/v1 & ACTION_SEND' }}</text>
       </g>
 
       <line x1="158" y1="88" x2="158" y2="112" stroke="#2563EB" stroke-width="2.2" />
@@ -122,9 +122,9 @@ const isZh = props.locale === 'zh';
       <text x="158" y="132" text-anchor="middle" class="tp-arch-head accent">{{ isZh ? '2. 节点与存储层' : '2. NODE LAYER' }}</text>
       <g transform="translate(10, 140)">
         <rect width="296" height="72" rx="12" class="tp-arch-box accent" />
-        <text x="14" y="25" class="tp-arch-title">touched-node (MIT)  ⇄  touched.page</text>
-        <text x="14" y="45" class="tp-arch-sub">{{ isZh ? '单容器 PGlite/PG 离线自治，或主站跨媒介发现' : 'Self-hosted PGlite/PG or hosted cross-medium hub' }}</text>
-        <text x="14" y="61" class="tp-arch-sub">{{ isZh ? '可选 /cloud 双向桥接同步' : 'Optional /cloud bidirectional sync' }}</text>
+        <text x="14" y="25" class="tp-arch-mob-title">touched-node (MIT) ⇄ touched.page</text>
+        <text x="14" y="45" class="tp-arch-mob-sub">{{ isZh ? '单容器 PGlite/PG 离线自治，或主站跨媒介发现' : 'Self-hosted PGlite/PG or hosted hub' }}</text>
+        <text x="14" y="61" class="tp-arch-mob-sub">{{ isZh ? '可选 /cloud 双向桥接同步' : 'Optional /cloud bidirectional sync' }}</text>
       </g>
 
       <line x1="158" y1="214" x2="158" y2="238" stroke="#2563EB" stroke-width="2.2" />
@@ -134,8 +134,8 @@ const isZh = props.locale === 'zh';
       <text x="158" y="258" text-anchor="middle" class="tp-arch-head">{{ isZh ? '3. 开放协议层' : '3. OPEN PROTOCOL LAYER' }}</text>
       <g transform="translate(10, 266)">
         <rect width="296" height="62" rx="12" class="tp-arch-box" />
-        <text x="14" y="25" class="tp-arch-title">touched.json v1 · OPML 2.0 · backup/v1</text>
-        <text x="14" y="46" class="tp-arch-sub">{{ isZh ? 'CORS * 公开读取、NIP-36 NSFW 与幂等全量迁移' : 'CORS * public JSON, NIP-36 NSFW & full backup' }}</text>
+        <text x="14" y="25" class="tp-arch-mob-title">touched.json v1 · OPML · backup/v1</text>
+        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? 'CORS * 公开读取、NIP-36 NSFW 与幂等迁移' : 'CORS * JSON, NIP-36 NSFW & full backup' }}</text>
       </g>
 
       <line x1="158" y1="330" x2="158" y2="354" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 4" />
@@ -145,8 +145,8 @@ const isZh = props.locale === 'zh';
       <text x="158" y="374" text-anchor="middle" class="tp-arch-head">{{ isZh ? '4. 消费与分发层' : '4. CONSUMPTION LAYER' }}</text>
       <g transform="translate(10, 382)">
         <rect width="296" height="58" rx="12" class="tp-arch-box" />
-        <text x="14" y="24" class="tp-arch-title">{{ isZh ? '浏览器节点直连 · touched-frontend · RSS' : 'Direct Node Pull · touched-frontend · RSS' }}</text>
-        <text x="14" y="44" class="tp-arch-sub">{{ isZh ? '零 SSRF 跨节点阅读与 <touched-work-card> 嵌入' : 'Zero-SSRF peer reading & <touched-work-card>' }}</text>
+        <text x="14" y="24" class="tp-arch-mob-title">{{ isZh ? '节点直连 · touched-frontend · RSS' : 'Direct Pull · touched-frontend · RSS' }}</text>
+        <text x="14" y="44" class="tp-arch-mob-sub">{{ isZh ? '零 SSRF 跨节点阅读与 <touched-work-card>' : 'Zero-SSRF peer reading & work cards' }}</text>
       </g>
     </svg>
   </div>
@@ -206,6 +206,18 @@ const isZh = props.locale === 'zh';
 .tp-arch-sub {
   fill: var(--vp-c-text-2);
   font-size: 11px;
+}
+
+.tp-arch-mob-title {
+  fill: var(--vp-c-text-1);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--vp-font-family-mono);
+}
+
+.tp-arch-mob-sub {
+  fill: var(--vp-c-text-2);
+  font-size: 10.2px;
 }
 
 .tp-arch-foot {

@@ -98,6 +98,14 @@
 
 ---
 
+## 在线规则包校验与 URL 测试器 {#在线规则包校验与-url-测试器}
+
+使用与 `touched-page/extension-store` CI 完全一致的校验逻辑（零远程 JS、防 ReDoS 正则、显式主机名、512 KB 限制与安全 JSON-LD 路径）在线检查规则包、实测作品页 URL 提取结果，并一键复制可直接提 PR 的 `registry.json` 片段。
+
+<RulePackValidator locale="zh" />
+
+---
+
 ## 提交你的站点规则 {#提交你的站点规则}
 
 为你常去的垂直书站、播客站、小众游戏库或影迷站补齐一键收录，只需要 10 分钟：

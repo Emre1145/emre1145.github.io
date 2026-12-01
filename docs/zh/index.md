@@ -86,8 +86,9 @@ hero:
     </div>
     <div class="tp-cocreate-actions">
       <a href="/zh/guide/contributing" class="tp-action-link primary">参与共建指南</a>
-      <a href="/zh/guide/protocol" class="tp-action-link secondary">接入 touched.json v1</a>
-      <a href="https://github.com/touched-page" target="_blank" rel="noopener noreferrer" class="tp-action-link secondary">访问 GitHub 组织</a>
+      <a href="/zh/guide/architecture" class="tp-action-link secondary">系统架构与开源边界</a>
+      <a href="/zh/guide/protocol#在线协议校验与预览演练场" class="tp-action-link secondary">协议演练场</a>
+      <a href="/zh/guide/extension#在线规则包校验与-url-测试器" class="tp-action-link secondary">规则校验器</a>
     </div>
   </div>
 </section>

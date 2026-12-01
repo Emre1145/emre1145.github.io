@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://touched-page.github.io/sitemap.xml

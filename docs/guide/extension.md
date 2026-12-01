@@ -98,6 +98,14 @@ Rule packs contain **declarative JSON only**—CSS selectors, HTML attributes (i
 
 ---
 
+## Interactive Rule Pack Validator & URL Tester {#interactive-rule-pack-validator}
+
+Validate any `touched.page/site-rules/v1` pack against the exact ReDoS, concrete-host, size, and zero-JS rules enforced by `touched-page/extension-store` CI, test sample work URLs live, and copy a ready-to-submit `registry.json` PR snippet.
+
+<RulePackValidator locale="en" />
+
+---
+
 ## Submit a Site Rule PR
 
 Adding support for a niche literature site, podcast directory, indie game store, or local database takes ten minutes:

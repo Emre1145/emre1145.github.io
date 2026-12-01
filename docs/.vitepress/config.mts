@@ -1,22 +1,57 @@
 import { defineConfig } from 'vitepress';
 
+const HOSTNAME = 'https://touched-page.github.io';
+const OG_IMAGE = `${HOSTNAME}/screenshots/discover-dark.png`;
+
 export default defineConfig({
   title: 'touched.page',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
   appearance: true,
+  sitemap: {
+    hostname: HOSTNAME,
+  },
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
-    ['meta', { name: 'theme-color', content: '#3B82F6' }],
+    ['meta', { name: 'theme-color', content: '#2563EB' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'touched.page' }],
-    ['meta', { property: 'og:image', content: 'https://touched-page.github.io/screenshots/library-dark.png' }],
+    ['meta', { property: 'og:image', content: OG_IMAGE }],
+    ['meta', { property: 'og:image:width', content: '2560' }],
+    ['meta', { property: 'og:image:height', content: '1600' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://touched-page.github.io/screenshots/library-dark.png' }],
+    ['meta', { name: 'twitter:image', content: OG_IMAGE }],
   ],
+
+  transformPageData(pageData) {
+    const isZh = pageData.relativePath.startsWith('zh/');
+    const canonicalPath = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '');
+    const canonicalUrl = `${HOSTNAME}/${canonicalPath}`;
+    const pageTitle = pageData.title
+      ? (pageData.title === 'touched.page' ? 'touched.page' : `${pageData.title} | touched.page`)
+      : 'touched.page';
+    const pageDesc =
+      pageData.description ||
+      (isZh
+        ? '让人们在作品和文字之间相遇 — 跨媒介个人媒体库、博客与开放发现协议。'
+        : 'Meet people through works, and works through people — cross-medium Personal Media Library, blog & open discovery protocol.');
+
+    pageData.frontmatter.head ??= [];
+    pageData.frontmatter.head.push(
+      ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['meta', { property: 'og:url', content: canonicalUrl }],
+      ['meta', { property: 'og:title', content: pageTitle }],
+      ['meta', { property: 'og:description', content: pageDesc }],
+      ['meta', { property: 'og:locale', content: isZh ? 'zh_CN' : 'en_US' }],
+      ['meta', { name: 'twitter:title', content: pageTitle }],
+      ['meta', { name: 'twitter:description', content: pageDesc }],
+    );
+  },
 
   themeConfig: {
     logo: '/favicon.svg',
@@ -62,9 +97,9 @@ export default defineConfig({
         nav: [
           { text: 'Manifesto', link: '/guide/manifesto' },
           { text: 'Quick Start', link: '/guide/quick-start' },
-          { text: 'Self-Hosting', link: '/guide/self-hosting' },
+          { text: 'Architecture', link: '/guide/architecture' },
           { text: 'Protocol', link: '/guide/protocol' },
-          { text: 'Contribute', link: '/guide/contributing' },
+          { text: 'Self-Hosting', link: '/guide/self-hosting' },
           { text: 'Open App', link: 'https://touched.page' },
         ],
         sidebar: [
@@ -86,9 +121,10 @@ export default defineConfig({
             ],
           },
           {
-            text: 'Open Protocol & Ecosystem',
+            text: 'Protocol & Architecture',
             items: [
               { text: 'Protocol touched.json v1', link: '/guide/protocol' },
+              { text: 'Architecture & Open-Core', link: '/guide/architecture' },
               { text: 'Contributing & Co-Creation', link: '/guide/contributing' },
             ],
           },
@@ -122,9 +158,9 @@ export default defineConfig({
         nav: [
           { text: '产品理念', link: '/zh/guide/manifesto' },
           { text: '快速开始', link: '/zh/guide/quick-start' },
-          { text: '自建部署', link: '/zh/guide/self-hosting' },
+          { text: '系统架构', link: '/zh/guide/architecture' },
           { text: '开放协议', link: '/zh/guide/protocol' },
-          { text: '参与共建', link: '/zh/guide/contributing' },
+          { text: '自建部署', link: '/zh/guide/self-hosting' },
           { text: '访问主站', link: 'https://touched.page' },
         ],
         sidebar: [
@@ -146,9 +182,10 @@ export default defineConfig({
             ],
           },
           {
-            text: '开放协议与共建',
+            text: '协议、架构与共建',
             items: [
               { text: '开放协议 touched.json v1', link: '/zh/guide/protocol' },
+              { text: '系统架构与开源边界', link: '/zh/guide/architecture' },
               { text: '参与共建指南', link: '/zh/guide/contributing' },
             ],
           },

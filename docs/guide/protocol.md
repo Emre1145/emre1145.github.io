@@ -2,6 +2,12 @@
 
 `touched.page` is designed so **any** website—a static GitHub Pages blog, a Cloudflare Worker, a self-hosted `touched-node`, or a custom Python/Go/Rust backend—can participate in the cross-medium network by serving one CORS-enabled JSON file.
 
+## Interactive Protocol Playground {#interactive-protocol-playground}
+
+Test a `touched.page/v1` JSON payload live in your browser, catch accidental privacy leaks (`email`, `private`, `archive`), verify NIP-36 `contentWarning: "nsfw"` behavior, or fetch any CORS-enabled `touched.json` URL directly with zero backend proxy.
+
+<ProtocolPlayground locale="en" />
+
 ---
 
 ## 1. Public Space Protocol (`touched.page/v1`)

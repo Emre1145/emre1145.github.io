@@ -86,8 +86,9 @@ hero:
     </div>
     <div class="tp-cocreate-actions">
       <a href="/guide/contributing" class="tp-action-link primary">How to Contribute</a>
-      <a href="/guide/protocol" class="tp-action-link secondary">Implement touched.json v1</a>
-      <a href="https://github.com/touched-page" target="_blank" rel="noopener noreferrer" class="tp-action-link secondary">GitHub Organization</a>
+      <a href="/guide/architecture" class="tp-action-link secondary">Architecture & Open-Core</a>
+      <a href="/guide/protocol#interactive-protocol-playground" class="tp-action-link secondary">Protocol Playground</a>
+      <a href="/guide/extension#interactive-rule-pack-validator" class="tp-action-link secondary">Rule Pack Validator</a>
     </div>
   </div>
 </section>

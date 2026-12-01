@@ -39,6 +39,8 @@
   --tp-doc-frame-bezel: rgba(15, 23, 42, 0.13);
   --tp-doc-frame-bar: rgba(248, 250, 252, 0.94);
   --tp-doc-stage-bg: rgba(235, 239, 246, 0.72);
+  --tp-badge-ok-ink: #047857;
+  --tp-badge-err-ink: #BE123C;
 }
 
 .dark {
@@ -77,6 +79,8 @@
   --tp-doc-frame-bezel: rgba(255, 255, 255, 0.12);
   --tp-doc-frame-bar: rgba(15, 21, 32, 0.94);
   --tp-doc-stage-bg: rgba(13, 18, 28, 0.76);
+  --tp-badge-ok-ink: #6EE7B7;
+  --tp-badge-err-ink: #FDA4AF;
 }
 
 /* Global unscoped Light/Dark dual-media visibility (zero Vue SSR hydration mismatch) */

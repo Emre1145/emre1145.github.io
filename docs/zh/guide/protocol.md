@@ -2,6 +2,12 @@
 
 `touched.page` 的开放协议设计得足够轻量：**任何网站**——无论是 GitHub Pages 静态博客、Cloudflare Worker、自建 `touched-node`，还是你自己写的 Python / Go / Rust 后端——只要对外提供一个带 CORS 的 JSON 文件，就能直接接入跨媒介跨节点订阅网络。
 
+## 在线协议校验与预览演练场 {#在线协议校验与预览演练场}
+
+直接在浏览器内编辑并校验 `touched.page/v1` 载荷，实时检测潜在隐私泄漏（`email`、`private`、`archive`）与 NIP-36 `contentWarning: "nsfw"` 渲染效果，或直接填写任意带 CORS 的 `https://.../touched.json` 地址做零后端拉取测试。
+
+<ProtocolPlayground locale="zh" />
+
 ---
 
 ## 1. 公开空间协议（`touched.page/v1`）

@@ -35,6 +35,8 @@ Already run a Hugo, Astro, Hexo, WordPress, Obsidian Publish, or custom site?
 
 ## Open-Core Boundaries (Clear & Predictable)
 
+For the complete 4-layer system diagram, data model, privacy/NSFW invariants, and co-creation roadmap, read **[Architecture & Open-Core](/guide/architecture)**. You can also test packs and feeds right in your browser with the **[Rule Pack Validator](/guide/extension#interactive-rule-pack-validator)** and **[Protocol Playground](/guide/protocol#interactive-protocol-playground)**.
+
 We keep the boundary between open-source and hosted operations explicit so contributors never have to guess:
 
 - **100% Open Source (MIT)**:

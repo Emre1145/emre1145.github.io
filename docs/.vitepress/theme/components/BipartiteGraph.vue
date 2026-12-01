@@ -140,7 +140,7 @@ const isZh = props.locale === 'zh';
       </g>
 
       <!-- Arrow 1 -> 2 -->
-      <line x1="158" y1="124" x2="158" y2="152" stroke="url(#tpMobBlue)" stroke-width="2.2" />
+      <line x1="158" y1="124" x2="158" y2="151" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" />
       <polygon points="153,148 163,148 158,156" fill="#2563EB" />
 
       <!-- Step 2: Taste Overlap -->
@@ -153,7 +153,7 @@ const isZh = props.locale === 'zh';
       </text>
 
       <!-- Arrow 2 -> 3 -->
-      <line x1="158" y1="222" x2="158" y2="250" stroke="url(#tpMobBlue)" stroke-width="2.2" />
+      <line x1="158" y1="222" x2="158" y2="249" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" />
       <polygon points="153,246 163,246 158,254" fill="#2563EB" />
 
       <!-- Step 3: Kindred People & Nodes -->
@@ -178,7 +178,7 @@ const isZh = props.locale === 'zh';
       </g>
 
       <!-- Arrow 3 -> 4 (Dashed Discovery) -->
-      <line x1="158" y1="400" x2="158" y2="428" stroke="url(#tpMobRose)" stroke-width="2.2" stroke-dasharray="5 4" />
+      <line x1="158" y1="400" x2="158" y2="427" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" />
       <polygon points="153,424 163,424 158,432" fill="#E11D48" />
 
       <!-- Step 4: Cross-Medium Discovery -->

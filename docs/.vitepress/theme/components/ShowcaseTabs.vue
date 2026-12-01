@@ -357,6 +357,10 @@ onBeforeUnmount(() => {
   border-radius: 24px;
 }
 
+.tp-showcase-frame.is-mobile-frame .tp-showcase-chrome {
+  display: none;
+}
+
 .tp-showcase-chrome {
   display: flex;
   align-items: center;

@@ -1,0 +1,125 @@
+# 浏览器扩展与社区规则商店
+
+官方桌面扩展 **[`touched-page/extension`](https://github.com/touched-page/extension)**（Manifest V3，MIT 协议）让你在 Chrome、Edge、Arc 或 Brave 浏览任意游戏、动画、书籍、电影或唱片页时一键收录入库，同时支持连接 `https://touched.page` 主站与你的自建 `touched-node`。
+
+---
+
+## 1. 安装与连接扩展
+
+1. 从 **[`touched-page/extension`](https://github.com/touched-page/extension)**（或直接从任意节点的 `/extension.zip`）下载扩展压缩包并解压。
+2. 在浏览器打开 `chrome://extensions`（或 `edge://extensions`），开启右上角 **开发者模式**，点击 **加载已解压的扩展程序** 选择解压目录。
+3. 点击工具栏中的 `touched.page` 图标填写连接信息：
+   - **服务器地址**：主站填 `https://touched.page`，自建节点填你的域名（例如 `https://library.example.com`，不含末尾斜杠）。
+   - **API Key**：在主站 `/settings` 生成的 `tp_live_...` 密钥（勾选 `read:self` 与 `mark:write`），或自建节点 `.env` 中的 `OWNER_KEY`。
+4. 点击 **验证连接** 后，在 Steam、豆瓣、Bangumi、VNDB、TMDB、Letterboxd、起点中文网、微信读书等作品页即可直接一键收录、绑定多平台来源、打分、加标签与写评语。
+
+---
+
+## 2. 一键社区规则商店
+
+在扩展面板打开 **站点规则** 即可访问内置的 **社区规则商店**，默认索引源为 **[`touched-page/extension-store`](https://github.com/touched-page/extension-store)**：
+
+- 默认拉取 `https://raw.githubusercontent.com/touched-page/extension-store/main/registry.json`；当 GitHub 暂时不可达时自动回退至当前节点的 `GET /api/extension/rules/starter.json`。
+- **官方入门包 v1.1.0**（14 条规则，覆盖 12 个跨媒介站点）：Letterboxd、MyAnimeList（动画与漫画）、Goodreads、HowLongToBeat、TapTap、IGDB、起点中文网、TMDB（电影与剧集）、哔哩哔哩番剧、微信读书、RateYourMusic、MusicBrainz。
+- 也支持直接粘贴任意 HTTPS Raw 规则包链接或导入本地 JSON 文件。
+
+---
+
+## 3. 声明式站点规则格式（`touched.page/site-rules/v1`）
+
+规则包只包含**纯声明式 JSON**——CSS 选择器、HTML 属性（含 `<meta>`）、安全的 JSON-LD 点路径以及受限正则。**不包含任何远程 JavaScript**，无 `eval`、无 `new Function`，天然符合 Chrome Web Store Manifest V3 安全要求。
+
+### 安全校验边界（本地导入与 CI 自动强制检查）
+
+| 检查项 | 限制 |
+| --- | --- |
+| 规则数量 | 每包最多 `100` 条 |
+| 文件体积 | UTF-8 编码不超过 `512 KB`（`524,288` 字节） |
+| 正则表达式 | 每条不超过 `200` 字符，自动拒绝可能引发 ReDoS 的嵌套量词 |
+| 域名匹配 | 必须显式列出具体主机名，禁止 `<all_urls>` 或裸 `*` |
+| JSON-LD 路径 | 仅允许安全点路径，禁止 `__proto__`、`prototype`、`constructor` |
+| 错误隔离 | 单步提取失败或为空时自动跳至下一步，不中断识别 |
+
+### 最小可用示例（Letterboxd 电影）
+
+```json
+{
+  "protocol": "touched.page/site-rules/v1",
+  "id": "example-letterboxd",
+  "name": "Letterboxd 电影",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "letterboxd-film",
+      "name": "Letterboxd Film",
+      "namespace": "letterboxd",
+      "hosts": ["letterboxd.com", "www.letterboxd.com"],
+      "pathPattern": "^/film/([a-z0-9-]+)/?$",
+      "category": "video",
+      "subtype": "movie",
+      "externalId": {
+        "from": "path",
+        "pattern": "^/film/([a-z0-9-]+)/?$",
+        "group": 1
+      },
+      "canonicalUrlTemplate": "https://letterboxd.com/film/{id}/",
+      "extract": {
+        "title": [
+          { "selector": "h1.headline-1" },
+          { "jsonLdPath": "name" },
+          { "selector": "meta[property=\"og:title\"]", "attr": "content" }
+        ],
+        "originalTitle": [
+          { "selector": "h2.originalname" }
+        ],
+        "cover": [
+          { "jsonLdPath": "image" },
+          { "selector": "meta[property=\"og:image\"]", "attr": "content" }
+        ],
+        "creator": [
+          { "jsonLdPath": "director.0.name" }
+        ],
+        "releaseYear": [
+          { "jsonLdPath": "releasedEvent.0.startDate", "regex": "(\\d{4})", "group": 1 }
+        ]
+      }
+    }
+  ]
+}
+```
+
+### 字段要点
+
+- `category`：支持 `"game" | "book" | "video" | "music" | "other"`（`video` 自动映射为 `screen`，`music` 映射为 `audio`）。
+- `externalId.from`：支持 `"path" | "query" | "selector" | "meta"`，与 `namespace` 共同组成跨节点通用的 `namespace:externalId` 作品来源键。
+- `canonicalUrlTemplate`：支持 `{id}`（提取的 `externalId`）、`{host}` 与 `$1`（`pathPattern` 第一个捕获组）。
+- `extract`：每个字段按数组顺序逐项回退尝试，支持 `title`（必填）、`originalTitle`、`localizedTitles`、`cover`、`creator`、`releaseYear`、`subtype`。
+- 优先级：旧版自定义规则 → 内置规则 → 已启用的声明式规则包 → Open Graph 通用回退。
+
+---
+
+## 提交你的站点规则 {#提交你的站点规则}
+
+为你常去的垂直书站、播客站、小众游戏库或影迷站补齐一键收录，只需要 10 分钟：
+
+1. **本地实测**：将写好的 `touched.page/site-rules/v1` JSON 文件导入扩展的「站点规则」面板，打开目标作品页点击 **测试当前页**，确认 `externalId`、标题与封面提取准确。
+2. **托管 JSON**：将规则文件推送到公开 GitHub 仓库（或 GitHub Gist），获取 `https://raw.githubusercontent.com/...` Raw 链接。
+3. **向 [`touched-page/extension-store`](https://github.com/touched-page/extension-store) 提交一个 10 行 PR**：在 `registry.json` 中追加一条记录：
+
+```json
+{
+  "id": "my-community-pack",
+  "name": "我的站点规则包",
+  "description": "支持站点 A 与站点 B 的一键作品收录。",
+  "author": "your-github-handle",
+  "repository": "https://github.com/you/your-rules-repo",
+  "packUrl": "https://raw.githubusercontent.com/you/your-rules-repo/main/rules.json",
+  "sites": ["Site A", "Site B"],
+  "categories": ["book", "game"],
+  "tags": ["community"],
+  "license": "MIT",
+  "version": "1.0.0"
+}
+```
+
+`extension-store` 的 GitHub Actions 会自动拉取你的 `packUrl` 并验证 Schema 与所有安全限制；合并后，全网所有 `touched.page` 与 `touched-node` 用户都能在扩展里一键安装你的规则包。

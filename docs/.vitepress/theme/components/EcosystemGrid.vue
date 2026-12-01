@@ -1,0 +1,269 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+
+const props = defineProps<{
+  locale?: 'en' | 'zh';
+}>();
+
+const items = computed(() => {
+  if (props.locale === 'zh') {
+    return [
+      {
+        name: 'touched-node',
+        badge: 'MIT · Docker / PGlite',
+        desc: '单人自建个人媒体库与博客节点。内置嵌入式 PGlite（零外置数据库），完整支持扩展收录、五档排榜、全量备份，以及可选的云端桥接与节点直连。',
+        href: 'https://github.com/touched-page/touched-node',
+        docHref: '/zh/guide/self-hosting',
+        docLabel: '部署文档',
+        icon: 'server',
+      },
+      {
+        name: 'touched-frontend',
+        badge: 'MIT · Vercel 零数据库',
+        desc: '一键部署到 Vercel 的开源独立博客与媒体库前端，通过服务端作用域密钥连接主站或自建节点，附带可嵌入任意博客的 <touched-work-card>。',
+        href: 'https://github.com/touched-page/touched-frontend',
+        docHref: '/zh/guide/frontend',
+        docLabel: '模板指南',
+        icon: 'layout',
+      },
+      {
+        name: 'extension',
+        badge: 'MIT · Manifest V3',
+        desc: '桌面浏览器一键收录扩展，内置 12 站点官方规则包、多平台来源合并、快捷打分写评与本地/云端节点切换。',
+        href: 'https://github.com/touched-page/extension',
+        docHref: '/zh/guide/extension',
+        docLabel: '扩展说明',
+        icon: 'puzzle',
+      },
+      {
+        name: 'extension-store',
+        badge: 'MIT · 声明式 JSON',
+        desc: '社区站点规则商店注册表。零远程 JavaScript，只靠一份声明式 JSON 就能为任意书籍、影视、游戏或音乐网站提交 10 行 PR 支持一键收录。',
+        href: 'https://github.com/touched-page/extension-store',
+        docHref: '/zh/guide/extension#提交你的站点规则',
+        docLabel: '提交规则 PR',
+        icon: 'store',
+      },
+      {
+        name: 'touched-android',
+        badge: 'MIT · Kotlin / APK',
+        desc: '轻量级 Android WebView 薄壳客户端，支持豆瓣、起点、Bilibili、微信读书、Steam 系统分享直收与原生零 CORS 元数据抓取。',
+        href: 'https://github.com/touched-page/touched-android',
+        docHref: '/zh/guide/android',
+        docLabel: '下载 APK',
+        icon: 'phone',
+      },
+      {
+        name: 'touched.json v1',
+        badge: '开放协议 · CORS 直连',
+        desc: '静态文件就能跑的公开数据与跨节点订阅协议。含 NIP-36 NSFW 分级、OPML 2.0、全量备份导入与 30 行上手模板，兼容任意后端。',
+        href: '/zh/guide/protocol',
+        docHref: '/zh/guide/protocol',
+        docLabel: '阅读协议',
+        icon: 'braces',
+        internal: true,
+      },
+    ];
+  }
+  return [
+    {
+      name: 'touched-node',
+      badge: 'MIT · Docker / PGlite',
+      desc: 'Single-user Personal Media Library, blog, and open protocol node. Ships with embedded PGlite (optional PostgreSQL), full backup/restore, optional Cloud Bridge, and Direct Node Pull.',
+      href: 'https://github.com/touched-page/touched-node',
+      docHref: '/guide/self-hosting',
+      docLabel: 'Self-Hosting Guide',
+      icon: 'server',
+    },
+    {
+      name: 'touched-frontend',
+      badge: 'MIT · Zero-DB Vercel',
+      desc: 'One-click Vercel blog and media library template powered by server-side scoped API keys, plus the standalone <touched-work-card> Web Component for Hugo, Astro, or WordPress.',
+      href: 'https://github.com/touched-page/touched-frontend',
+      docHref: '/guide/frontend',
+      docLabel: 'Frontend Guide',
+      icon: 'layout',
+    },
+    {
+      name: 'extension',
+      badge: 'MIT · Manifest V3',
+      desc: 'One-click desktop browser capture with 12-site starter rules, multi-source work linking, instant rating & reviews, and custom node switching.',
+      href: 'https://github.com/touched-page/extension',
+      docHref: '/guide/extension',
+      docLabel: 'Extension Guide',
+      icon: 'puzzle',
+    },
+    {
+      name: 'extension-store',
+      badge: 'MIT · Declarative JSON',
+      desc: 'Community site-rules registry with zero remote JavaScript. Add one-click capture support for any media site in a 10-line declarative JSON PR.',
+      href: 'https://github.com/touched-page/extension-store',
+      docHref: '/guide/extension#submit-a-site-rule-pr',
+      docLabel: 'Submit a Rule PR',
+      icon: 'store',
+    },
+    {
+      name: 'touched-android',
+      badge: 'MIT · Kotlin / APK',
+      desc: 'Thin Android WebView shell adding native ACTION_SEND share capture from Qidian, Douban, Bilibili, WeRead, and Steam plus zero-CORS on-device metadata extraction.',
+      href: 'https://github.com/touched-page/touched-android',
+      docHref: '/guide/android',
+      docLabel: 'Download APK',
+      icon: 'phone',
+    },
+    {
+      name: 'touched.json v1',
+      badge: 'Open Protocol · CORS',
+      desc: 'Static-friendly public profile, review, and post protocol with NIP-36 NSFW warnings, browser Direct Node Pull, OPML 2.0, and 30-line starter implementations.',
+      href: '/guide/protocol',
+      docHref: '/guide/protocol',
+      docLabel: 'Read Spec',
+      icon: 'braces',
+      internal: true,
+    },
+  ];
+});
+</script>
+
+<template>
+  <div class="tp-eco-grid">
+    <article v-for="item in items" :key="item.name" class="tp-eco-card">
+      <div class="tp-eco-top">
+        <div class="tp-eco-title-row">
+          <span class="tp-eco-icon" aria-hidden="true">
+            <svg v-if="item.icon === 'server'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+            <svg v-else-if="item.icon === 'layout'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <svg v-else-if="item.icon === 'puzzle'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+            <svg v-else-if="item.icon === 'store'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <svg v-else-if="item.icon === 'phone'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <svg v-else width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg>
+          </span>
+          <h3>{{ item.name }}</h3>
+        </div>
+        <span class="tp-eco-badge">{{ item.badge }}</span>
+      </div>
+      <p class="tp-eco-desc">{{ item.desc }}</p>
+      <div class="tp-eco-links">
+        <a :href="item.docHref" class="tp-eco-link primary">{{ item.docLabel }} →</a>
+        <a
+          v-if="!item.internal"
+          :href="item.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tp-eco-link"
+        >GitHub</a>
+      </div>
+    </article>
+  </div>
+</template>
+
+<style scoped>
+.tp-eco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tp-eco-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--tp-doc-card-bg);
+  border: 1px solid var(--tp-doc-card-border);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.tp-eco-card:hover {
+  border-color: var(--tp-doc-card-border-hover);
+  transform: translateY(-2px);
+}
+
+.tp-eco-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tp-eco-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tp-eco-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  flex-shrink: 0;
+}
+
+.tp-eco-title-row h3 {
+  margin: 0 !important;
+  font-size: 1rem !important;
+  font-weight: 700;
+  font-family: var(--vp-font-family-mono);
+  color: var(--vp-c-text-1);
+}
+
+.tp-eco-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.tp-eco-desc {
+  margin: 0 0 16px !important;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+  flex: 1;
+}
+
+.tp-eco-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tp-eco-link {
+  color: var(--vp-c-text-2) !important;
+  text-decoration: none !important;
+}
+
+.tp-eco-link.primary {
+  color: var(--vp-c-brand-1) !important;
+}
+
+.tp-eco-link:hover {
+  text-decoration: underline !important;
+}
+
+@media (max-width: 960px) {
+  .tp-eco-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tp-eco-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

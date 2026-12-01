@@ -1,4 +1,4 @@
-# 浏览器扩展与社区规则商店
+# 浏览器扩展与规则商店
 
 官方桌面扩展 **[`touched-page/extension`](https://github.com/touched-page/extension)**（Manifest V3，MIT 协议）让你在 Chrome、Edge、Arc 或 Brave 浏览任意游戏、动画、书籍、电影或唱片页时一键收录入库，同时支持连接 `https://touched.page` 主站与你的自建 `touched-node`。
 

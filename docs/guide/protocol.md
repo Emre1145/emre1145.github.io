@@ -1,4 +1,4 @@
-# Open Protocol: `touched.json v1` & Direct Node Pull
+# Open Protocol: `touched.json v1`
 
 `touched.page` is designed so **any** website—a static GitHub Pages blog, a Cloudflare Worker, a self-hosted `touched-node`, or a custom Python/Go/Rust backend—can participate in the cross-medium network by serving one CORS-enabled JSON file.
 
